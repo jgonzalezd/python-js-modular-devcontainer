@@ -1,0 +1,67 @@
+{
+	"name": "Python + JS Environment",
+	"dockerComposeFile": "docker-compose.yml",
+	"service": "app",
+	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+	// Configure tool-specific properties.
+	"customizations": {
+		// Configure properties specific to VS Code.
+		"vscode": {
+			// Set *default* container specific settings.json values on container create.
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "bash",
+				"terminal.integrated.profiles.linux": {
+					"bash": {
+						"path": "/bin/bash",
+						"args": ["-l"]
+					}
+				},
+				"python.defaultInterpreterPath": "/home/vscode/.pyenv/shims/python",
+				"python.terminal.activateEnvironment": false,
+				"ruby.useLanguageServer": true,
+				"ruby.lint": {
+					"rubocop": true
+				},
+				"javascript.suggest.autoImports": true,
+				"typescript.suggest.autoImports": true,
+				"typescript.preferences.includePackageJsonAutoImports": "auto",
+				"typescript.updateImportsOnFileMove.enabled": "always"
+			},
+			// Add extensions for algorithm development and debugging
+			"extensions": [
+				"ms-python.python",
+				"ms-vscode.vscode-typescript-next",
+				"ms-vscode.vscode-json",
+				"ms-vscode.vscode-markdown",
+				"ms-vscode.vscode-git",
+				"ms-vscode.vscode-js-debug",
+				"ms-vscode.vscode-js-debug-companion",
+				"ms-vscode.debug-auto-launch"
+			]
+		}
+	},
+
+	// Comment out to connect as root instead. More info: https://aka.ms/vscode-remote/containers/non-root.
+	"remoteUser": "vscode",
+
+	// Set environment variables for all language managers
+	"remoteEnv": {
+		"PYENV_ROOT": "/home/vscode/.pyenv",
+		"NVM_DIR": "/home/vscode/.nvm",
+		"rvm_path": "/home/vscode/.rvm"
+	},
+	// Mount SSH keys for GitHub access (using environment variable to avoid hardcoding username)
+	"mounts": [
+		{
+			"source": "${localEnv:HOME}/.ssh",
+			"target": "/home/vscode/.ssh",
+			"type": "bind",
+			"consistency": "cached"
+		}
+	],
+
+
+	// Post-create command to initialize the algorithm study environment
+	"postCreateCommand": "${workspaceFolder}/.devcontainer/init.sh"
+} 

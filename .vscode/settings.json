@@ -1,0 +1,36 @@
+{
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.autoSearchPaths": true,
+    "python.analysis.diagnosticMode": "workspace",
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.include": [
+        "backend/src/**"
+    ],
+    "python.analysis.extraPaths": [
+        "backend/src"
+    ],
+    "python.defaultInterpreterPath": "backend/.venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": true,
+    "python.formatting.provider": "black",
+    "python.sortImports.args": [
+        "--profile",
+        "black"
+    ],
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+    },
+    "python.analysis.autoCompleteFunctionParameters": true,
+    "python.analysis.completeFunctionParens": true,
+    "python.analysis.inlayHints.functionReturnTypes": true,
+    "python.analysis.inlayHints.variableTypes": true,
+    "python.analysis.importFormat": "absolute",
+    "python.analysis.packageIndexDepths": [
+        {
+            "name": "backend",
+            "depth": 5
+        }
+    ]
+}
