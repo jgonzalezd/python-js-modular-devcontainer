@@ -63,5 +63,5 @@
 
 
 	// Post-create command to initialize the algorithm study environment
-	"postCreateCommand": "${workspaceFolder}/.devcontainer/init.sh"
+	"postCreateCommand": ".devcontainer/init.sh"
 } 
